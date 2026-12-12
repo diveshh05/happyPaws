@@ -4,7 +4,6 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- START PAGE BANNER -->
     <section class="section-top">
         <div class="container">
             <div class="col-lg-10 offset-lg-1 text-center">
@@ -19,30 +18,23 @@
             </div>
         </div>
     </section>
-    <!-- END PAGE BANNER -->
-
-    <!-- START SURRENDER FORM (F2 submit / F3 update) -->
     <div class="contact_area section-padding">
         <div class="container">
             <div class="row">
 
-                <!-- ========== LEFT: the form ========== -->
                 <div class="col-lg-8 col-sm-12 col-xs-12 mb-4">
                     <div class="contact">
 
-                        <!-- The backend changes this to "Update your request" in edit mode (F3) -->
                         <h3 class="mb-2">
                             <asp:Literal ID="litFormTitle" runat="server" Text="Tell us about your pet" /></h3>
                         <p class="mb-4">We understand this is a hard decision. Share as much as you can so we can find the right new home.</p>
 
                         <asp:Label ID="lblMessage" runat="server" CssClass="hp-error mb-3" EnableViewState="false" />
 
-                        <!-- Which request is being edited (empty for a new request) -->
                         <asp:HiddenField ID="hfRequestId" runat="server" />
 
                         <div class="row">
 
-                            <!-- ===== Section 1: About your pet ===== -->
                             <div class="col-md-12">
                                 <h5 class="hp-form-section">1. About your pet</h5>
                             </div>
@@ -123,9 +115,9 @@
 
                                 <asp:FileUpload ID="fuPhoto" runat="server" CssClass="form-control" accept=".jpg,.jpeg,.png" />
                                 <span class="hp-hint">JPG or PNG, maximum 2 MB. When updating, leave empty to keep the current photo.</span>
-                                <asp:RequiredFieldValidator ID="rfvPhoto" runat="server" ControlToValidate="fuPhoto"
+                                <asp:RequiredFieldValidator ID="rfvPhoto" SetFocusOnError="true" runat="server" ControlToValidate="fuPhoto"
                                     ErrorMessage="Please choose a photo of your pet." CssClass="hp-error" Display="Dynamic" />
-                                <asp:RegularExpressionValidator ID="revPhoto" runat="server" ControlToValidate="fuPhoto"
+                                <asp:RegularExpressionValidator ID="revPhoto" SetFocusOnError="true" runat="server" ControlToValidate="fuPhoto"
                                     ValidationExpression="^.+\.([jJ][pP][eE]?[gG]|[pP][nN][gG])$"
                                     ErrorMessage="Only JPG or PNG images are allowed." CssClass="hp-error" Display="Dynamic" />
                             </div>
@@ -198,6 +190,11 @@
 
                             <!-- Submit / update (the backend changes the text to "Update Request" in edit mode) -->
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnSubmit" runat="server" Text="Submit Request" CssClass="btn_one" />
                             </div>
                         </div>

@@ -31,7 +31,7 @@
                         <div class="mb-3">
                             <asp:Label runat="server" AssociatedControlID="txtBreed" Text="Breed" CssClass="form-label" />
                             <asp:TextBox ID="txtBreed" runat="server" CssClass="form-control" MaxLength="50" placeholder="e.g. Labrador" />
-                            <asp:RegularExpressionValidator ID="revBreed" runat="server" ControlToValidate="txtBreed"
+                            <asp:RegularExpressionValidator ID="revBreed" SetFocusOnError="true" runat="server" ControlToValidate="txtBreed"
                                 ValidationExpression="^[A-Za-z\s\-]{0,50}$"
                                 ErrorMessage="Letters, spaces and hyphens only." CssClass="hp-error" Display="Dynamic" />
                         </div>
@@ -56,7 +56,7 @@
                             </asp:DropDownList>
                         </div>
 
-                        
+
                         <!-- Starting character (F12): the first letter of the pet's name -->
                         <div class="mb-4">
                             <asp:Label runat="server" AssociatedControlID="ddlLetter" Text="Name starts with" CssClass="form-label" />
@@ -92,6 +92,11 @@
                         </div>
 
                         <!-- Buttons -->
+
+                        <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                            HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                            ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                         <asp:Button ID="btnFilter" runat="server" Text="Apply Filters" CssClass="btn_one w-100 border-0 mb-2" />
                         <div class="text-center">
                             <a runat="server" href="~/Adopter/AdvancedSearch.aspx">Clear all filters</a>
@@ -107,7 +112,7 @@
                         <asp:TextBox ID="txtLiveSearch" runat="server" CssClass="form-control" MaxLength="50"
                             placeholder="Start typing a name, breed or temperament..." />
                     </div>
-                    <asp:RegularExpressionValidator ID="revLiveSearch" runat="server" ControlToValidate="txtLiveSearch"
+                    <asp:RegularExpressionValidator ID="revLiveSearch" SetFocusOnError="true" runat="server" ControlToValidate="txtLiveSearch"
                         ValidationExpression="^[A-Za-z\s\-]{0,50}$"
                         ErrorMessage="Letters, spaces and hyphens only." CssClass="hp-error mb-2" Display="Dynamic" />
 

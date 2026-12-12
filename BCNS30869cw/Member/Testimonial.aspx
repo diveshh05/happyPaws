@@ -1,9 +1,10 @@
 ﻿<%@ Page Title="Share Your Story | HappyPaws" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Testimonial.aspx.cs" Inherits="BCNS30869cw.Member.Testimonial" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- START PAGE BANNER -->
+    
     <section class="section-top">
         <div class="container">
             <div class="col-lg-10 offset-lg-1 text-center">
@@ -11,31 +12,27 @@
                     <h1>Share Your Story</h1>
                     <ul>
                         <li><a runat="server" href="~/Default.aspx">Home</a></li>
-                        <li> / Share Your Story</li>
+                        <li>/ Share Your Story</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-    <!-- END PAGE BANNER -->
+    
 
-    <!-- START TESTIMONIAL FORM (F18) -->
     <div class="contact_area section-padding">
         <div class="container">
             <div class="row">
 
-                <!-- ========== LEFT: the form ========== -->
                 <div class="col-lg-7 col-sm-12 col-xs-12 mb-4">
                     <div class="contact">
                         <h3 class="mb-2">Tell us your HappyPaws story</h3>
                         <p class="mb-4">Whether you adopted a pet or found a new home for yours, your story helps other families.</p>
 
-                        <!-- Message after posting (e.g. "Thank you! Your story is now on our home page.") -->
                         <asp:Label ID="lblMessage" runat="server" CssClass="hp-success" EnableViewState="false" />
 
                         <div class="row">
 
-                            <!-- Pet's name (optional): used for the line under the user's name -->
                             <div class="form-group col-md-12">
                                 <asp:Label runat="server" AssociatedControlID="txtPetName" Text="Pet's name (optional)" />
                                 <asp:TextBox ID="txtPetName" runat="server" CssClass="form-control" MaxLength="50" placeholder="e.g. Bella" />
@@ -44,7 +41,6 @@
                                     ErrorMessage="Letters, spaces, hyphens and apostrophes only." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- The story -->
                             <div class="form-group col-md-12">
                                 <asp:Label runat="server" AssociatedControlID="txtStory" Text="Your story" />
                                 <asp:TextBox ID="txtStory" runat="server" TextMode="MultiLine" Rows="6" CssClass="form-control"
@@ -57,7 +53,6 @@
                                     ErrorMessage="Your story must be between 20 and 500 characters." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- Consent to publish -->
                             <div class="col-md-12 mb-4">
                                 <asp:CheckBox ID="chkConsent" runat="server" CssClass="hp-remember"
                                     Text="I agree that HappyPaws may show my first name and story on its website." />
@@ -65,15 +60,18 @@
                                     ErrorMessage="Please tick the box so we can publish your story." CssClass="hp-error" Display="Dynamic" />
                             </div>
 
-                            <!-- Submit (no OnClick yet; the backend will add it) -->
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnSubmit" runat="server" Text="Post My Story" CssClass="btn_one" />
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!--preview of how it will look -->
                 <div class="col-lg-5 col-sm-12 col-xs-12">
                     <div class="hp-side-panel">
                         <h4 class="mb-3">How your story will appear</h4>
@@ -93,15 +91,14 @@
             </div>
         </div>
     </div>
-    <!-- END TESTIMONIAL FORM -->
 
 </asp:Content>
 
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">
     <script>
-// 1) Browser-side check for the consent checkbox (used by the CustomValidator cvConsent)
-function validateConsent(sender, args) {
-    args.IsValid = document.getElementById('<%= chkConsent.ClientID %>').checked;
+        // 1) Browser-side check for the consent checkbox (used by the CustomValidator cvConsent)
+        function validateConsent(sender, args) {
+            args.IsValid = document.getElementById('<%= chkConsent.ClientID %>').checked;
         }
 
         // 2) Live character counter under the story box

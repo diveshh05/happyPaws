@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="My Profile | HappyPaws" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="BCNS30869cw.Adopter.Profile" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -10,7 +11,7 @@
                     <h1>My Profile</h1>
                     <ul>
                         <li><a runat="server" href="~/Default.aspx">Home</a></li>
-                        <li> / My Profile</li>
+                        <li>/ My Profile</li>
                     </ul>
                 </div>
             </div>
@@ -79,6 +80,11 @@
 
                             <!-- Save details button: only checks the "Details" group -->
                             <div class="col-md-12 mb-5">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server" ValidationGroup="Details"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnSaveDetails" runat="server" Text="Save Changes" CssClass="btn_one" ValidationGroup="Details" />
                             </div>
                         </div>
@@ -123,6 +129,11 @@
 
                             <!-- Change password button: only checks the "Password" group -->
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary2" runat="server" ValidationGroup="Password"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnChangePassword" runat="server" Text="Change Password" CssClass="btn_one" ValidationGroup="Password" />
                             </div>
                         </div>
@@ -133,10 +144,15 @@
                 <!-- ========== RIGHT: account summary ========== -->
                 <div class="col-lg-4 col-sm-12 col-xs-12">
                     <div class="hp-side-panel text-center">
-                        <span class="hp-avatar hp-avatar-lg"><asp:Literal ID="litInitial" runat="server" Text="P" /></span>
-                        <h4 class="mb-1"><asp:Literal ID="litFullName" runat="server" Text="Priya Ramdin" /></h4>
+                        <span class="hp-avatar hp-avatar-lg">
+                            <asp:Literal ID="litInitial" runat="server" Text="P" /></span>
+                        <h4 class="mb-1">
+                            <asp:Literal ID="litFullName" runat="server" Text="Priya Ramdin" /></h4>
                         <p class="mb-1"><span class="badge rounded-pill text-bg-primary">Adopter</span></p>
-                        <p class="mb-4"><small>Member since <asp:Literal ID="litMemberSince" runat="server" Text="March 2026" /></small></p>
+                        <p class="mb-4">
+                            <small>Member since
+                            <asp:Literal ID="litMemberSince" runat="server" Text="March 2026" /></small>
+                        </p>
 
                         <div class="text-start">
                             <h5 class="mb-3">Quick links</h5>

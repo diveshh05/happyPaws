@@ -1,5 +1,7 @@
 ﻿<%@ Page Title="Sign In | HappyPaws" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="BCNS30869cw.Login" %>
 
+<%@ Register TagPrefix="user" TagName="Login" Src="~/Controls/Logincrtl.ascx" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -32,32 +34,13 @@
 
                         <div class="row">
 
-                            <!-- Email -->
-                            <div class="form-group col-md-12 mb-3">
-                                <asp:Label runat="server" AssociatedControlID="txtEmail" Text="Email address" />
-                                <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-control" MaxLength="100" />
-                                <asp:RequiredFieldValidator ID="rfvEmail" runat="server" ControlToValidate="txtEmail"
-                                    ErrorMessage="Please enter your email address." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
-                                <asp:RegularExpressionValidator ID="revEmail" runat="server" ControlToValidate="txtEmail"
-                                    ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
-                                    ErrorMessage="Please enter a valid email address." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
-                            </div>
-
-                            <!-- Password -->
-                            <div class="form-group col-md-12 mb-3">
-                                <asp:Label runat="server" AssociatedControlID="txtPassword" Text="Password" />
-                                <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" CssClass="form-control" MaxLength="100" />
-                                <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword"
-                                    ErrorMessage="Please enter your password." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
-                            </div>
-
-                            <!-- Remember me -->
-                            <div class="col-md-12 mb-4">
-                                <asp:CheckBox ID="chkRemember" runat="server" Text="Remember me on this device" CssClass="hp-remember" />
-                            </div>
+                            <user:Login ID="ucuserlogin" runat="server" />
 
                             <!-- Sign in button -->
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server" HeaderText="Please fix the following errors:" CssClass="hp-error" DisplayMode="BulletList" ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn_one" />
                             </div>
 

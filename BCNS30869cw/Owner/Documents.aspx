@@ -1,9 +1,10 @@
 ﻿<%@ Page Title="My Documents | HappyPaws" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Documents.aspx.cs" Inherits="BCNS30869cw.Owner.Documents" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- START PAGE BANNER -->
+
     <section class="section-top">
         <div class="container">
             <div class="col-lg-10 offset-lg-1 text-center">
@@ -11,21 +12,20 @@
                     <h1>My Documents</h1>
                     <ul>
                         <li><a runat="server" href="~/Default.aspx">Home</a></li>
-                        <li> / <a runat="server" href="~/Owner/MyRequests.aspx">My Requests</a></li>
-                        <li> / My Documents</li>
+                        <li>/ <a runat="server" href="~/Owner/MyRequests.aspx">My Requests</a></li>
+                        <li>/ My Documents</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
-    <!-- END PAGE BANNER -->
 
-    <!-- START DOCUMENTS (F4) -->
+
     <section class="section-padding">
         <div class="container">
             <div class="row">
 
-                <!-- ========== LEFT: upload form ========== -->
+
                 <div class="col-lg-5 col-sm-12 mb-4">
                     <div class="hp-card contact">
                         <h3 class="mb-2">Upload a document</h3>
@@ -33,7 +33,6 @@
 
                         <asp:Label ID="lblMessage" runat="server" CssClass="hp-success" EnableViewState="false" />
 
-                        <!-- Which pet / request (the backend will list only this owner's requests) -->
                         <div class="form-group">
                             <asp:Label runat="server" AssociatedControlID="ddlRequest" Text="For which pet?" />
                             <asp:DropDownList ID="ddlRequest" runat="server" CssClass="form-select">
@@ -45,7 +44,6 @@
                                 ErrorMessage="Please choose a pet." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                         </div>
 
-                        <!-- Document type: the 4 documents named in the brief -->
                         <div class="form-group">
                             <asp:Label runat="server" AssociatedControlID="ddlDocType" Text="Type of document" />
                             <asp:DropDownList ID="ddlDocType" runat="server" CssClass="form-select">
@@ -59,19 +57,21 @@
                                 ErrorMessage="Please choose the type of document." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                         </div>
 
-                        <!-- File -->
                         <div class="form-group">
                             <asp:Label runat="server" AssociatedControlID="fuDocument" Text="File" />
                             <asp:FileUpload ID="fuDocument" runat="server" CssClass="form-control" accept=".pdf,.jpg,.jpeg,.png" />
                             <span class="hp-hint">PDF, JPG or PNG, maximum 5 MB.</span>
-                            <asp:RequiredFieldValidator ID="rfvDocument" runat="server" ControlToValidate="fuDocument"
+                            <asp:RequiredFieldValidator ID="rfvDocument" SetFocusOnError="true" runat="server" ControlToValidate="fuDocument"
                                 ErrorMessage="Please choose a file." CssClass="hp-error" Display="Dynamic" />
-                            <asp:RegularExpressionValidator ID="revDocument" runat="server" ControlToValidate="fuDocument"
+                            <asp:RegularExpressionValidator ID="revDocument" SetFocusOnError="true" runat="server" ControlToValidate="fuDocument"
                                 ValidationExpression="^.+\.([pP][dD][fF]|[jJ][pP][eE]?[gG]|[pP][nN][gG])$"
                                 ErrorMessage="Only PDF, JPG or PNG files are allowed." CssClass="hp-error" Display="Dynamic" />
                         </div>
 
-                        <!-- Upload (no OnClick yet; the backend will add it) -->
+                        <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                            HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                            ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                         <asp:Button ID="btnUpload" runat="server" Text="Upload Document" CssClass="btn_one mb-3" />
 
                         <p class="mb-0">
@@ -83,10 +83,8 @@
                     </div>
                 </div>
 
-                <!-- ========== RIGHT: checklist + uploaded files ========== -->
                 <div class="col-lg-7 col-sm-12">
 
-                    <!-- Checklist: which of the 4 documents are uploaded (the backend will set the icons) -->
                     <div class="hp-card mb-4">
                         <h4 class="mb-3">Required documents for Max</h4>
                         <ul class="list-unstyled hp-checklist mb-0">
@@ -97,11 +95,9 @@
                         </ul>
                     </div>
 
-                    <!-- Uploaded documents -->
                     <div class="hp-card">
                         <h4 class="mb-3">Uploaded documents</h4>
 
-                        <!-- Shown by the backend when nothing has been uploaded yet -->
                         <asp:Label ID="lblNoDocuments" runat="server" Visible="false" CssClass="d-block"
                             Text="You have not uploaded any documents yet." />
 
@@ -117,7 +113,7 @@
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td><i class="fa-regular fa-file-pdf"></i> Vaccination record</td>
+                                        <td><i class="fa-regular fa-file-pdf"></i>Vaccination record</td>
                                         <td>Max</td>
                                         <td>18 Oct 2026</td>
                                         <td class="text-nowrap">
@@ -127,7 +123,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        <td><i class="fa-regular fa-file-image"></i> Medical record</td>
+                                        <td><i class="fa-regular fa-file-image"></i>Medical record</td>
                                         <td>Max</td>
                                         <td>18 Oct 2026</td>
                                         <td class="text-nowrap">
@@ -145,7 +141,6 @@
             </div>
         </div>
     </section>
-    <!-- END DOCUMENTS -->
 
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">

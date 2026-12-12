@@ -116,6 +116,11 @@
 
                             <!-- Register button -->
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server" 
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red"/>
+
                                 <asp:Button ID="btnRegister" runat="server" Text="Create Account" CssClass="btn_one" />
                             </div>
 

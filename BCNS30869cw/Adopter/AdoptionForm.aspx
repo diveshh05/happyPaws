@@ -165,6 +165,11 @@
                             </div>
 
                             <div class="col-md-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnSubmit" runat="server" Text="Submit Application" CssClass="btn_one" />
                             </div>
                         </div>
@@ -197,7 +202,7 @@
 
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">
     <script>
-        
+
         function validateAgree(sender, args) {
             args.IsValid = document.getElementById('<%= chkAgree.ClientID %>').checked;
         }

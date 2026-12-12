@@ -40,7 +40,7 @@
                             <div class="col-sm-6">
                                 <asp:Label runat="server" AssociatedControlID="txtBreed" Text="Breed" CssClass="form-label" />
                                 <asp:TextBox ID="txtBreed" runat="server" CssClass="form-control" MaxLength="50" placeholder="e.g. Labrador" />
-                                <asp:RegularExpressionValidator ID="revBreed" runat="server" ControlToValidate="txtBreed"
+                                <asp:RegularExpressionValidator ID="revBreed" SetFocusOnError="true" runat="server" ControlToValidate="txtBreed"
                                     ValidationExpression="^[A-Za-z\s\-]{0,50}$"
                                     ErrorMessage="Letters, spaces and hyphens only." CssClass="hp-error" Display="Dynamic" />
                             </div>
@@ -57,6 +57,11 @@
 
                             <!-- Search button -->
                             <div class="col-12">
+
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server"
+                                    HeaderText="Please correct the following errors:" DisplayMode="BulletList"
+                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+
                                 <asp:Button ID="btnSearch" runat="server" Text="Search Pets" CssClass="btn_one w-100 border-0" />
                             </div>
                         </div>
@@ -313,19 +318,19 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">
     <script src="<%: ResolveUrl("~/Assets/public/owlcarousel/js/owl.carousel.min.js") %>"></script>
     <script>
-$(function () {
-    $("#testimonial-slider").owlCarousel({
-        items: 1,                     
-        itemsDesktop: [1000, 1],      
-        itemsDesktopSmall: [980, 1],
-        itemsTablet: [768, 1],
-        itemsMobile: [650, 1],
-        pagination: true,             
-        navigation: false,             
-       
-        slideSpeed: 1000,             
-        autoPlay: 6000                
-    });
-});
+        $(function () {
+            $("#testimonial-slider").owlCarousel({
+                items: 1,
+                itemsDesktop: [1000, 1],
+                itemsDesktopSmall: [980, 1],
+                itemsTablet: [768, 1],
+                itemsMobile: [650, 1],
+                pagination: true,
+                navigation: false,
+
+                slideSpeed: 1000,
+                autoPlay: 6000
+            });
+        });
     </script>
 </asp:Content>
