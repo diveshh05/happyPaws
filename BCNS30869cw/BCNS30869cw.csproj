@@ -81,6 +81,10 @@
     <Content Include="Adopter\PetProfile.aspx" />
     <Content Include="Adopter\Profile.aspx" />
     <Content Include="App_Data\ads.xml" />
+    <Content Include="App_Data\HappyPawsDB.mdf" />
+    <Content Include="App_Data\HappyPawsDB_log.ldf">
+      <DependentUpon>HappyPawsDB.mdf</DependentUpon>
+    </Content>
     <Content Include="Assets\admin\css\admin.css" />
     <Content Include="Assets\admin\css\theme.css" />
     <Content Include="Assets\admin\images\avatar\avatar-1.jpg" />

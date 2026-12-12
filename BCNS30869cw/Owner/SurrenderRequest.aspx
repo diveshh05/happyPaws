@@ -58,7 +58,7 @@
                                     ErrorMessage="Letters, spaces, hyphens and apostrophes only." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- Pet type (the backend will load the list from the PetTypes table, managed by the admin in F24) -->
+                            <!-- Pet type -->
                             <div class="form-group col-md-6">
                                 <asp:Label runat="server" AssociatedControlID="ddlPetType" Text="Type of pet" />
                                 <asp:DropDownList ID="ddlPetType" runat="server" CssClass="form-select"
