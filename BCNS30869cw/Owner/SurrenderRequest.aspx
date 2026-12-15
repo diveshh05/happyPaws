@@ -54,7 +54,7 @@
                             <div class="form-group col-md-6">
                                 <asp:Label runat="server" AssociatedControlID="ddlPetType" Text="Type of pet" />
                                 <asp:DropDownList ID="ddlPetType" runat="server" CssClass="form-select"
-                                    AppendDataBoundItems="true" DataTextField="Name" DataValueField="PetTypeId">
+                                    AppendDataBoundItems="true" DataTextField="TypeName" DataValueField="PetTypeId">
                                     <asp:ListItem Value="" Text="-- Please choose --" />
                                 </asp:DropDownList>
                                 <asp:RequiredFieldValidator ID="rfvPetType" runat="server" ControlToValidate="ddlPetType"
@@ -159,24 +159,31 @@
                                 <h5 class="hp-form-section">3. Other details</h5>
                             </div>
 
-                            <!-- Vaccinated -->
+                                                        <!-- Vaccinated -->
                             <div class="form-group col-md-6">
                                 <asp:Label runat="server" AssociatedControlID="rblVaccinated" Text="Is your pet vaccinated?" />
                                 <asp:RadioButtonList ID="rblVaccinated" runat="server" CssClass="hp-choice d-block"
                                     RepeatDirection="Horizontal" RepeatLayout="Flow">
                                     <asp:ListItem Value="1" Text="Yes" />
                                     <asp:ListItem Value="0" Text="No" />
-                                    <asp:ListItem Value="" Text="Not sure" />
                                 </asp:RadioButtonList>
+                                <asp:RequiredFieldValidator ID="rfvVaccinated" runat="server" ControlToValidate="rblVaccinated"
+                                    ErrorMessage="Please say whether your pet is vaccinated." CssClass="hp-error" Display="Dynamic" />
                             </div>
 
                             <!-- Temperament -->
                             <div class="form-group col-md-6">
-                                <asp:Label runat="server" AssociatedControlID="txtTemperament" Text="Temperament" />
-                                <asp:TextBox ID="txtTemperament" runat="server" CssClass="form-control" MaxLength="100" placeholder="e.g. calm, friendly with children" />
-                                <asp:RegularExpressionValidator ID="revTemperament" runat="server" ControlToValidate="txtTemperament"
-                                    ValidationExpression="^[A-Za-z\s,\-']{0,100}$"
-                                    ErrorMessage="Letters, spaces, commas, hyphens and apostrophes only." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
+                                <asp:Label runat="server" AssociatedControlID="ddlTemperament" Text="Temperament" />
+                                <asp:DropDownList ID="ddlTemperament" runat="server" CssClass="form-select">
+                                    <asp:ListItem Value="" Text="-- Please choose --" />
+                                    <asp:ListItem Value="Friendly" Text="Friendly" />
+                                    <asp:ListItem Value="Protective" Text="Protective" />
+                                    <asp:ListItem Value="Shy" Text="Shy" />
+                                    <asp:ListItem Value="Playful" Text="Playful" />
+                                    <asp:ListItem Value="Energetic" Text="Energetic" />
+                                </asp:DropDownList>
+                                <asp:RequiredFieldValidator ID="rfvTemperament" runat="server" ControlToValidate="ddlTemperament"
+                                    ErrorMessage="Please choose your pet's temperament." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
                             <!-- Health and special needs -->
@@ -193,9 +200,9 @@
 
                                 <asp:ValidationSummary ID="ValidationSummary1" runat="server"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnSubmit" runat="server" Text="Submit Request" CssClass="btn_one" />
+                                <asp:Button ID="btnSubmit" runat="server" Text="Submit Request" CssClass="btn_one" OnClick="btnSubmit_Click" />
                             </div>
                         </div>
                     </div>

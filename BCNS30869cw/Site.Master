@@ -85,7 +85,7 @@
                         <!-- for any user who log in -->
                         <asp:PlaceHolder ID="phMemberButtons" runat="server" Visible="false"> <!-- -->
                             <asp:Label ID="lblGreeting" runat="server" CssClass="me-3" Text="Hi, Guest" /> <!-- -->
-                            <asp:LinkButton ID="btnSignOut" runat="server" CssClass="btn_one" CausesValidation="false">Sign Out</asp:LinkButton>
+                            <asp:LinkButton ID="btnSignOut" runat="server" CssClass="btn_one" CausesValidation="false" OnClick="btnSignOut_Click" >Sign Out</asp:LinkButton>
                         </asp:PlaceHolder>
                     </div>
 
@@ -129,7 +129,7 @@
                         <!-- sign out option for logged-in user -->
                         <asp:PlaceHolder ID="phMemberMobile" runat="server" Visible="false">
                             <li>
-                                <asp:LinkButton ID="btnSignOutMobile" runat="server" CausesValidation="false">Sign Out</asp:LinkButton></li>
+                                <asp:LinkButton ID="btnSignOutMobile" runat="server" CausesValidation="false" OnClick="btnSignOut_Click" >Sign Out</asp:LinkButton></li>
                         </asp:PlaceHolder>
                     </ul>
 

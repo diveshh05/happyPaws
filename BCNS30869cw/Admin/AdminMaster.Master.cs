@@ -1,17 +1,40 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace BCNS30869cw.Admin
 {
     public partial class AdminMaster : System.Web.UI.MasterPage
     {
+        protected void Page_Init(object sender, EventArgs e)
+        {
+            if (Session["userid"] == null)
+            {
+                Response.Redirect("~/Login.aspx");
+            }
+            else if (Session["role"].ToString() != "Admin")
+            {
+                Response.Redirect("~/Default.aspx");
+            }
+        }
+
         protected void Page_Load(object sender, EventArgs e)
         {
+            Response.Cache.SetCacheability(HttpCacheability.NoCache);
+            Response.Cache.SetNoStore();
 
+            if (Session["username"] != null)
+            {
+                string name = Session["username"].ToString();
+                lblAdminGreeting.Text = "Hi, " + name;
+                litAdminInitial.Text = name.Substring(0, 1).ToUpper();
+            }
+        }
+
+        protected void btnSignOut_Click(object sender, EventArgs e)
+        {
+            Session.Clear();
+            Session.Abandon();
+            Response.Redirect("~/Default.aspx");
         }
     }
 }

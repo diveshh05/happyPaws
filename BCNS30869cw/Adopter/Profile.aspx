@@ -29,7 +29,6 @@
                         <h3 class="mb-2">Personal details</h3>
                         <p class="mb-4">Keep your details up to date so we can contact you about your applications.</p>
 
-                        <!-- Message after saving (green on success, red on error: the backend sets the CssClass) -->
                         <asp:Label ID="lblDetailsMessage" runat="server" CssClass="hp-success" EnableViewState="false" />
 
                         <div class="row">
@@ -50,7 +49,6 @@
                                     ErrorMessage="Please enter your last name." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- Email (read-only: it is the login name) -->
                             <div class="form-group col-md-6">
                                 <asp:Label runat="server" AssociatedControlID="txtEmail" Text="Email address (cannot be changed)" />
                                 <asp:TextBox ID="txtEmail" runat="server" TextMode="Email" CssClass="form-control" ReadOnly="true" Text="priya.r@example.com" />
@@ -78,18 +76,16 @@
                                     ErrorMessage="Address must be 200 characters or fewer." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- Save details button: only checks the "Details" group -->
                             <div class="col-md-12 mb-5">
 
                                 <asp:ValidationSummary ID="ValidationSummary1" runat="server" ValidationGroup="Details"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnSaveDetails" runat="server" Text="Save Changes" CssClass="btn_one" ValidationGroup="Details" />
+                                <asp:Button ID="btnSaveDetails" runat="server" Text="Save Changes" CssClass="btn_one" ValidationGroup="Details" OnClick="btnSaveDetails_Click"/>
                             </div>
                         </div>
 
-                        <!--FORM 2: change password (ValidationGroup "Password") ===== -->
                         <h3 class="mb-2">Change password</h3>
                         <p class="mb-4">For your security, enter your current password first.</p>
 
@@ -127,21 +123,19 @@
                                     ErrorMessage="The new passwords do not match." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
 
-                            <!-- Change password button: only checks the "Password" group -->
                             <div class="col-md-12">
 
                                 <asp:ValidationSummary ID="ValidationSummary2" runat="server" ValidationGroup="Password"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnChangePassword" runat="server" Text="Change Password" CssClass="btn_one" ValidationGroup="Password" />
+                                <asp:Button ID="btnChangePassword" runat="server" Text="Change Password" CssClass="btn_one" ValidationGroup="Password" OnClick="btnChangePassword_Click"/>
                             </div>
                         </div>
 
                     </div>
                 </div>
 
-                <!-- ========== RIGHT: account summary ========== -->
                 <div class="col-lg-4 col-sm-12 col-xs-12">
                     <div class="hp-side-panel text-center">
                         <span class="hp-avatar hp-avatar-lg">

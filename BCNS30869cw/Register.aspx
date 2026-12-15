@@ -60,6 +60,20 @@
                                 <asp:RequiredFieldValidator ID="rfvLastName" runat="server" ControlToValidate="txtLastName"
                                     ErrorMessage="Please enter your last name." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
                             </div>
+
+
+                            <!-- Username -->
+                            <div class="form-group col-md-12 mb-3">
+                                <asp:Label runat="server" AssociatedControlID="txtUsername" Text="Username" />
+                                <asp:TextBox ID="txtUsername" runat="server" CssClass="form-control" MaxLength="30" placeholder="5 to 30 letters, e.g. sarah" />
+                                <asp:RequiredFieldValidator ID="rfvUsername" runat="server" ControlToValidate="txtUsername"
+                                    ErrorMessage="Please choose a username." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
+                                <asp:RegularExpressionValidator ID="revUsername" runat="server" ControlToValidate="txtUsername"
+                                    ValidationExpression="^[a-zA-Z]{5,30}$"
+                                    ErrorMessage="Username must be 5 to 30 letters." CssClass="hp-error" Display="Dynamic" SetFocusOnError="true" />
+                            </div>
+
+
                             <!-- Email -->
                             <div class="form-group col-md-6 mb-3">
                                 <asp:Label runat="server" AssociatedControlID="txtEmail" Text="Email address" />
@@ -117,11 +131,11 @@
                             <!-- Register button -->
                             <div class="col-md-12">
 
-                                <asp:ValidationSummary ID="ValidationSummary1" runat="server" 
+                                <asp:ValidationSummary ID="ValidationSummary1" runat="server"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red"/>
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnRegister" runat="server" Text="Create Account" CssClass="btn_one" />
+                                <asp:Button ID="btnRegister" runat="server" Text="Create Account" CssClass="btn_one" OnClick="btnRegister_Click"/>
                             </div>
 
                             <div class="col-md-12 mt-3 text-center">

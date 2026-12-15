@@ -29,7 +29,7 @@
                         <h3 class="mb-2">Welcome back</h3>
                         <p class="mb-4">Sign in as a pet owner, adopter or administrator.</p>
 
-                        <!-- Error message from the server (e.g. wrong password, frozen account) -->
+
                         <asp:Label ID="lblMessage" runat="server" CssClass="hp-error mb-3" EnableViewState="false" />
 
                         <div class="row">
@@ -41,7 +41,7 @@
 
                                 <asp:ValidationSummary ID="ValidationSummary1" runat="server" HeaderText="Please fix the following errors:" CssClass="hp-error" DisplayMode="BulletList" ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn_one" />
+                                <asp:Button ID="btnLogin" runat="server" Text="Sign In" CssClass="btn_one" OnClick="btnLogin_Click"/>
                             </div>
 
                             <div class="col-md-12 mt-3 text-center">

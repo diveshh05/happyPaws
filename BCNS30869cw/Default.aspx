@@ -21,7 +21,7 @@
                             <div class="col-sm-6">
                                 <asp:Label runat="server" AssociatedControlID="ddlType" Text="Pet type" CssClass="form-label" />
                                 <asp:DropDownList ID="ddlType" runat="server" CssClass="form-select"
-                                    AppendDataBoundItems="true" DataTextField="Name" DataValueField="PetTypeId">
+                                    AppendDataBoundItems="true" DataTextField="TypeName" DataValueField="PetTypeId">
                                     <asp:ListItem Value="" Text="Any type" />
                                 </asp:DropDownList>
                             </div>
@@ -60,9 +60,9 @@
 
                                 <asp:ValidationSummary ID="ValidationSummary1" runat="server"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnSearch" runat="server" Text="Search Pets" CssClass="btn_one w-100 border-0" />
+                                <asp:Button ID="btnSearch" runat="server" Text="Search Pets" CssClass="btn_one w-100 border-0" OnClick="btnSearch_Click"/>
                             </div>
                         </div>
                     </div>

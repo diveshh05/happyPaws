@@ -15,15 +15,6 @@ namespace BCNS30869cw.Owner
     {
 
         /// <summary>
-        /// lblMessage control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblMessage;
-
-        /// <summary>
         /// lblNoRequests control.
         /// </summary>
         /// <remarks>
@@ -33,21 +24,12 @@ namespace BCNS30869cw.Owner
         protected global::System.Web.UI.WebControls.Label lblNoRequests;
 
         /// <summary>
-        /// btnCancel5 control.
+        /// rptRequests control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnCancel5;
-
-        /// <summary>
-        /// btnCancel7 control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.LinkButton btnCancel7;
+        protected global::System.Web.UI.WebControls.Repeater rptRequests;
     }
 }

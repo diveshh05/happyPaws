@@ -258,22 +258,31 @@ namespace BCNS30869cw.Owner
         protected global::System.Web.UI.WebControls.RadioButtonList rblVaccinated;
 
         /// <summary>
-        /// txtTemperament control.
+        /// rfvVaccinated control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtTemperament;
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvVaccinated;
 
         /// <summary>
-        /// revTemperament control.
+        /// ddlTemperament control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.RegularExpressionValidator revTemperament;
+        protected global::System.Web.UI.WebControls.DropDownList ddlTemperament;
+
+        /// <summary>
+        /// rfvTemperament control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvTemperament;
 
         /// <summary>
         /// txtOtherDetails control.

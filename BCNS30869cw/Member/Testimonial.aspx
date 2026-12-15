@@ -64,7 +64,7 @@
 
                                 <asp:ValidationSummary ID="ValidationSummary1" runat="server"
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
-                                    ShowSummary="true" ShowMessage="true" ForeColor="Red" />
+                                    ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
                                 <asp:Button ID="btnSubmit" runat="server" Text="Post My Story" CssClass="btn_one" />
                             </div>

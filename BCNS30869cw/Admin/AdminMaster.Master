@@ -149,7 +149,7 @@
                         <li class="nav-item"><a runat="server" class="nav-link" href="~/Default.aspx" target="_blank">
                             <span class="nav-icon"><i class="ti ti-external-link"></i></span> <span class="text">View Website</span></a></li>
                         <li class="nav-item">
-                            <asp:LinkButton ID="btnSignOutMobile" runat="server" CssClass="nav-link" CausesValidation="false">
+                            <asp:LinkButton ID="btnSignOutMobile" runat="server" CssClass="nav-link" CausesValidation="false" Onclick="btnSignOut_Click">
                                 <span class="nav-icon"><i class="ti ti-logout"></i></span> <span class="text">Sign Out</span>
                             </asp:LinkButton>
                         </li>
@@ -188,7 +188,7 @@
                                 <span class="hp-admin-avatar"><asp:Literal ID="litAdminInitial" runat="server" Text="A" /></span>
                             </li>
                             <li>
-                                <asp:LinkButton ID="btnSignOut" runat="server" CssClass="btn btn-outline-primary btn-sm" CausesValidation="false">
+                                <asp:LinkButton ID="btnSignOut" runat="server" CssClass="btn btn-outline-primary btn-sm" CausesValidation="false" OnClick="btnSignOut_Click">
                                     <i class="ti ti-logout"></i> Sign Out
                                 </asp:LinkButton>
                             </li>
