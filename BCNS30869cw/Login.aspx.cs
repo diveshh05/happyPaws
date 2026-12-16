@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Web;
 using System.Web.Configuration;
 using System.Web.UI;
@@ -81,13 +82,30 @@ namespace BCNS30869cw
                             Session["userid"] = userId;
                             Session["role"] = role;
 
-                            if (role == "Admin")
-                                Response.Redirect("~/Admin/Dashboard.aspx");
-                            else if (role == "Owner")
-                                Response.Redirect("~/Owner/MyRequests.aspx");
-                            else
-                                Response.Redirect("~/Catalogue.aspx");
+                            string ReturnUrl = Convert.ToString(Request.QueryString["url"]); // Get the return URL from the query string
 
+                            bool isLocal = ReturnUrl.StartsWith("/")
+                                && !ReturnUrl.StartsWith("//")
+                                && !ReturnUrl.StartsWith("/\\");
+
+                            if(!string.IsNullOrEmpty(ReturnUrl) && isLocal) // 
+                            {
+                                Response.Redirect(ReturnUrl);
+                            }
+                            else
+                            {
+                                if(role == "Admin")
+                                {
+                                    Response.Redirect("~/Admin/Dashboard.aspx");
+                                }
+                                else if(role == "Owner")
+                                {
+                                    Response.Redirect("~/Owner/MyRequests.aspx");
+                                }
+                                else {
+                                    Response.Redirect("~/Catalogue.aspx");
+                                }
+                            }
                         }
                         else
                         {

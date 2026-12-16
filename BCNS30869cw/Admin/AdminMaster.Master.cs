@@ -9,11 +9,11 @@ namespace BCNS30869cw.Admin
         {
             if (Session["userid"] == null)
             {
-                Response.Redirect("~/Login.aspx");
+                Response.Redirect("~/Login.aspx?url=" + Server.UrlEncode(Request.RawUrl)); // Redirect to login page with the current URL as a query parameter
             }
             else if (Session["role"].ToString() != "Admin")
             {
-                Response.Redirect("~/Default.aspx");
+                Response.Redirect("~/Default.aspx?"); 
             }
         }
 
