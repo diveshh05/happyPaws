@@ -3,143 +3,100 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    <!-- ===== PAGE HEADING ===== -->
+    <%-- Page heading --%>
     <div class="mb-6">
         <h1 class="fs-3 mb-1">Pet Types</h1>
-        <p class="mb-0 text-secondary">The types listed here appear in the search, the catalogue and the surrender form.</p>
+        <p class="mb-0 text-secondary">Add, update or delete the types of pets HappyPaws accepts.</p>
     </div>
 
-    <!-- Message after an action (e.g. "Pet type 'Guinea pig' added.") -->
-    <asp:Label ID="lblMessage" runat="server" CssClass="d-block mb-4 fw-semibold text-success" EnableViewState="false" />
+    <%-- ========== THE FORM (like the lecturer's dashboard table) ========== --%>
+    <div class="card card-lg mb-6">
+        <div class="card-body">
 
-    <div class="row g-6">
+            <%-- Green/red message after Insert/Update/Delete --%>
+            <asp:Label ID="lblMsg" runat="server" Text="" CssClass="d-block fw-semibold mb-3" />
 
-        <!-- ========== LEFT: CREATE (ValidationGroup "Add") ========== -->
-        <div class="col-lg-4">
-            <div class="card card-lg">
-                <div class="card-header border-bottom-0">
-                    <h5 class="mb-0">Add a pet type</h5>
+            <div class="row g-3">
+                <%-- ID of the selected type: shown but disabled (the admin can't type in it) --%>
+                <div class="col-md-2">
+                    <asp:Label ID="lblTypeId" runat="server" Text="Pet Type ID" CssClass="form-label" AssociatedControlID="txtPetTypeId" />
+                    <asp:TextBox ID="txtPetTypeId" runat="server" CssClass="form-control" Enabled="false" />
                 </div>
-                <div class="card-body pt-0">
 
-                    <div class="mb-3">
-                        <asp:Label runat="server" AssociatedControlID="txtNewName" Text="Name" CssClass="form-label" />
-                        <asp:TextBox ID="txtNewName" runat="server" CssClass="form-control" MaxLength="30" placeholder="e.g. Guinea pig" />
-                        <asp:RequiredFieldValidator ID="rfvNewName" runat="server" ControlToValidate="txtNewName" ValidationGroup="Add"
-                            ErrorMessage="Please enter a name." CssClass="text-danger small" Display="Dynamic" />
-                        <asp:RegularExpressionValidator ID="revNewName" runat="server" ControlToValidate="txtNewName" ValidationGroup="Add"
-                            ValidationExpression="^[A-Za-z\s\-]{2,30}$"
-                            ErrorMessage="2 to 30 letters, spaces or hyphens." CssClass="text-danger small" Display="Dynamic" />
-                    </div>
-
-                    <div class="mb-4">
-                        <asp:Label runat="server" AssociatedControlID="txtNewDescription" Text="Short description (optional)" CssClass="form-label" />
-                        <asp:TextBox ID="txtNewDescription" runat="server" TextMode="MultiLine" Rows="3" CssClass="form-control"
-                            placeholder="e.g. Small, gentle rodents that live in pairs." />
-                        <asp:RegularExpressionValidator ID="revNewDescription" runat="server" ControlToValidate="txtNewDescription" ValidationGroup="Add"
-                            ValidationExpression="^[\s\S]{0,200}$"
-                            ErrorMessage="200 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
-                    </div>
-
-                    <asp:Button ID="btnAdd" runat="server" Text="Add Pet Type" CssClass="btn btn-primary w-100" ValidationGroup="Add" />
+                <%-- Name: required, 2–30 letters --%>
+                <div class="col-md-4">
+                    <asp:Label ID="lblTypeName" runat="server" Text="Pet Type Name" CssClass="form-label" AssociatedControlID="txtTypeName" />
+                    <asp:TextBox ID="txtTypeName" runat="server" CssClass="form-control" MaxLength="30" placeholder="e.g. Hamster" />
+                    <asp:RequiredFieldValidator ID="rfvTypeName" runat="server" ControlToValidate="txtTypeName" ValidationGroup="vgAdd"
+                        Text="*" ErrorMessage="Please enter a pet type name." ForeColor="Red" Display="Dynamic" SetFocusOnError="true" />
+                    <asp:RegularExpressionValidator ID="revTypeName" runat="server" ControlToValidate="txtTypeName" ValidationGroup="vgAdd"
+                        ValidationExpression="^[A-Za-z\s\-]{2,30}$"
+                        Text="*" ErrorMessage="Name must be 2 to 30 letters, spaces or hyphens." ForeColor="Red" Display="Dynamic" SetFocusOnError="true" />
                 </div>
-            </div>
-        </div>
 
-        <!-- ========== RIGHT: READ / UPDATE / DELETE ========== -->
-        <div class="col-lg-8">
-            <div class="card card-lg">
-                <div class="card-header border-bottom-0">
-                    <h5 class="mb-0">Pet types</h5>
-                </div>
-                <div class="table-responsive">
-                    <table class="table mb-0 table-centered table-hover">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Description</th>
-                                <th class="text-center">Pets</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-
-                            <!-- Normal row: in use, so it cannot be deleted -->
-                            <tr>
-                                <td class="fw-semibold">Dog</td>
-                                <td>Loyal companions of all sizes.</td>
-                                <td class="text-center">18</td>
-                                <td class="text-end text-nowrap">
-                                    <asp:LinkButton ID="btnEdit1" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">
-                                        <i class="ti ti-pencil"></i> Edit</asp:LinkButton>
-                                    <span class="badge text-secondary-emphasis bg-secondary-subtle ms-1" title="Pets use this type, so it cannot be deleted">In use</span>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="fw-semibold">Cat</td>
-                                <td>Independent and affectionate.</td>
-                                <td class="text-center">14</td>
-                                <td class="text-end text-nowrap">
-                                    <asp:LinkButton ID="btnEdit2" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">
-                                        <i class="ti ti-pencil"></i> Edit</asp:LinkButton>
-                                    <span class="badge text-secondary-emphasis bg-secondary-subtle ms-1" title="Pets use this type, so it cannot be deleted">In use</span>
-                                </td>
-                            </tr>
-
-                            <!-- EDIT MODE row (ValidationGroup "Edit"): shown when Edit is clicked -->
-                            <tr class="table-active">
-                                <td>
-                                    <asp:TextBox ID="txtEditName" runat="server" CssClass="form-control form-control-sm" MaxLength="30" Text="Rabbit" />
-                                    <asp:RequiredFieldValidator ID="rfvEditName" runat="server" ControlToValidate="txtEditName" ValidationGroup="Edit"
-                                        ErrorMessage="Please enter a name." CssClass="text-danger small" Display="Dynamic" />
-                                    <asp:RegularExpressionValidator ID="revEditName" runat="server" ControlToValidate="txtEditName" ValidationGroup="Edit"
-                                        ValidationExpression="^[A-Za-z\s\-]{2,30}$"
-                                        ErrorMessage="2 to 30 letters, spaces or hyphens." CssClass="text-danger small" Display="Dynamic" />
-                                </td>
-                                <td>
-                                    <asp:TextBox ID="txtEditDescription" runat="server" CssClass="form-control form-control-sm" MaxLength="200" Text="Gentle and curious, need space to hop." />
-                                </td>
-                                <td class="text-center">6</td>
-                                <td class="text-end text-nowrap">
-                                    <asp:LinkButton ID="btnSave3" runat="server" CssClass="btn btn-success btn-sm" ValidationGroup="Edit">
-                                        <i class="ti ti-check"></i> Save</asp:LinkButton>
-                                    <asp:LinkButton ID="btnCancelEdit3" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">
-                                        Cancel</asp:LinkButton>
-                                </td>
-                            </tr>
-
-                            <tr>
-                                <td class="fw-semibold">Bird</td>
-                                <td>Budgies, parrots and other small birds.</td>
-                                <td class="text-center">4</td>
-                                <td class="text-end text-nowrap">
-                                    <asp:LinkButton ID="btnEdit4" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">
-                                        <i class="ti ti-pencil"></i> Edit</asp:LinkButton>
-                                    <span class="badge text-secondary-emphasis bg-secondary-subtle ms-1" title="Pets use this type, so it cannot be deleted">In use</span>
-                                </td>
-                            </tr>
-
-                            <!-- Not used by any pet: can be deleted -->
-                            <tr>
-                                <td class="fw-semibold">Guinea pig</td>
-                                <td>Small, gentle rodents that live in pairs.</td>
-                                <td class="text-center">0</td>
-                                <td class="text-end text-nowrap">
-                                    <asp:LinkButton ID="btnEdit5" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">
-                                        <i class="ti ti-pencil"></i> Edit</asp:LinkButton>
-                                    <asp:LinkButton ID="btnDelete5" runat="server" CssClass="btn btn-outline-danger btn-sm" CausesValidation="false"
-                                        OnClientClick="return confirm('Delete the pet type \'Guinea pig\'? This cannot be undone.');">
-                                        <i class="ti ti-trash"></i> Delete</asp:LinkButton>
-                                </td>
-                            </tr>
-
-                        </tbody>
-                    </table>
+                <%-- Description: optional, max 200 characters --%>
+                <div class="col-md-6">
+                    <asp:Label ID="lblDesc" runat="server" Text="Description (optional)" CssClass="form-label" AssociatedControlID="txtDescription" />
+                    <asp:TextBox ID="txtDescription" runat="server" CssClass="form-control" MaxLength="200" placeholder="e.g. Small rodents that live in pairs" />
+                    <asp:RegularExpressionValidator ID="revDescription" runat="server" ControlToValidate="txtDescription" ValidationGroup="vgAdd"
+                        ValidationExpression="^[\s\S]{0,200}$"
+                        Text="*" ErrorMessage="Description must be 200 characters or fewer." ForeColor="Red" Display="Dynamic" SetFocusOnError="true" />
                 </div>
             </div>
-        </div>
 
+            <%-- Error list + pop-up for the vgAdd group --%>
+            <asp:ValidationSummary ID="ValidationSummary1" runat="server" ValidationGroup="vgAdd"
+                HeaderText="Errors in the form are:" DisplayMode="BulletList"
+                ShowSummary="true" ShowMessageBox="true" ForeColor="DarkBlue" CssClass="mt-3" />
+
+            <%-- The four buttons (same as the lecturer's) --%>
+            <div class="mt-3 d-flex flex-wrap gap-2">
+                <asp:Button ID="btnInsert" runat="server" Text="Insert" ValidationGroup="vgAdd"
+                    CssClass="btn btn-primary" OnClick="btnInsert_Click" />
+                <asp:Button ID="btnUpdate" runat="server" Text="Update" ValidationGroup="vgAdd"
+                    CssClass="btn btn-warning" OnClick="btnUpdate_Click" />
+                <%-- confirm() asks "Are you sure?" in the browser; Cancel stops the delete --%>
+                <asp:Button ID="btnDelete" runat="server" Text="Delete" CausesValidation="false"
+                    CssClass="btn btn-outline-danger" OnClick="btnDelete_Click"
+                    OnClientClick="return confirm('Are you sure you want to delete this pet type?');" />
+                <asp:Button ID="btnCancel" runat="server" Text="Cancel" CausesValidation="false"
+                    CssClass="btn btn-white" OnClick="btnCancel_Click" />
+            </div>
+        </div>
+    </div>
+
+    <%-- ========== THE GRIDVIEW (list of pet types) ========== --%>
+    <div class="card card-lg">
+        <div class="card-header border-bottom-0">
+            <h5 class="mb-0">All pet types</h5>
+        </div>
+        <div class="table-responsive">
+            <%-- DataKeyNames = the primary key of each row (hidden, read in SelectedIndexChanged) --%>
+            <asp:GridView ID="gvs" runat="server" DataKeyNames="PetTypeID" AutoGenerateColumns="false"
+                AllowPaging="true" PageSize="5" GridLines="None"
+                CssClass="table mb-0 table-centered table-hover"
+                OnPageIndexChanging="gvs_PageIndexChanging"
+                OnSelectedIndexChanged="gvs_SelectedIndexChanged">
+                <SelectedRowStyle CssClass="table-active" />
+                <Columns>
+                    <%-- Select button: CommandName="Select" fires SelectedIndexChanged --%>
+                    <asp:TemplateField>
+                        <ItemTemplate>
+                            <asp:LinkButton ID="lbtnSelect" runat="server" CommandName="Select" Text="Select"
+                                CausesValidation="false" CssClass="btn btn-white btn-sm" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <%-- Name inside a Label so the code can read it with FindControl --%>
+                    <asp:TemplateField HeaderText="Pet Type">
+                        <ItemTemplate>
+                            <asp:Label ID="lblPetTypeName" runat="server" Text='<%#Eval("TypeName")%>' CssClass="fw-semibold" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:BoundField DataField="Description" HeaderText="Description" />
+                    <asp:BoundField DataField="PetCount" HeaderText="Pets" />
+                </Columns>
+            </asp:GridView>
+        </div>
     </div>
 
 </asp:Content>

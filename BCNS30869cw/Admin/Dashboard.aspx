@@ -1,5 +1,23 @@
 ﻿<%@ Page Title="Dashboard | HappyPaws Admin" Language="C#" MasterPageFile="~/Admin/AdminMaster.Master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="BCNS30869cw.Admin.Dashboard" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+    <%-- Chart.js library from the internet (as in the lecturer's notes) --%>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+// Draws the bar chart. 'data' is the JSON made by GetBarChartData() in C#
+function renderBarChart(data) {
+    var ctx = document.getElementById('bChart').getContext('2d');   // the <canvas> to draw on
+    new Chart(ctx, {
+        type: 'bar',
+        data: data,
+        options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }  // whole numbers only
+    });
+}
+// Draws the doughnut chart from GetDoughnutChartData()
+function renderDoughnutChart(data) {
+    var ctx = document.getElementById('dChart').getContext('2d');
+    new Chart(ctx, { type: 'doughnut', data: data });
+}
+</script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
@@ -98,6 +116,29 @@
         </div>
 
     </div>
+
+
+        <%-- ===== F25: CHARTS (Chart.js) ===== --%>
+    <div class="row g-6 mb-6">
+        <div class="col-xl-7">
+            <div class="card card-lg h-100">
+                <div class="card-header border-bottom-0"><h5 class="mb-0">Pets per type</h5></div>
+                <div class="card-body">
+                    <%-- Chart.js draws inside a <canvas>; the id is used by renderBarChart() --%>
+                    <div style="height:320px;"><canvas id="bChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card card-lg h-100">
+                <div class="card-header border-bottom-0"><h5 class="mb-0">Users per role</h5></div>
+                <div class="card-body">
+                    <div style="height:320px;"><canvas id="dChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 
     <!-- ===== LATEST ACTIVITY: two table cards (from Dasher's "Orders" table) ===== -->
     <div class="row g-6 mb-6">

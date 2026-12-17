@@ -82,29 +82,24 @@ namespace BCNS30869cw
                             Session["userid"] = userId;
                             Session["role"] = role;
 
-                            string ReturnUrl = Convert.ToString(Request.QueryString["url"]); // Get the return URL from the query string
+                            string ReturnUrl = Convert.ToString(Request.QueryString["url"] ?? "");
 
                             bool isLocal = ReturnUrl.StartsWith("/")
-                                && !ReturnUrl.StartsWith("//")
-                                && !ReturnUrl.StartsWith("/\\");
+                                        && !ReturnUrl.StartsWith("//")
+                                        && !ReturnUrl.StartsWith("/\\");
 
-                            if(!string.IsNullOrEmpty(ReturnUrl) && isLocal) // 
+                            if (!string.IsNullOrEmpty(ReturnUrl) && isLocal)
                             {
                                 Response.Redirect(ReturnUrl);
                             }
                             else
                             {
-                                if(role == "Admin")
-                                {
+                                if (role == "Admin")
                                     Response.Redirect("~/Admin/Dashboard.aspx");
-                                }
-                                else if(role == "Owner")
-                                {
+                                else if (role == "Owner")
                                     Response.Redirect("~/Owner/MyRequests.aspx");
-                                }
-                                else {
+                                else
                                     Response.Redirect("~/Catalogue.aspx");
-                                }
                             }
                         }
                         else
