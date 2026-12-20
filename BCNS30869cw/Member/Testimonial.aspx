@@ -4,7 +4,7 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
 
-    
+
     <section class="section-top">
         <div class="container">
             <div class="col-lg-10 offset-lg-1 text-center">
@@ -18,7 +18,7 @@
             </div>
         </div>
     </section>
-    
+
 
     <div class="contact_area section-padding">
         <div class="container">
@@ -56,7 +56,9 @@
                             <div class="col-md-12 mb-4">
                                 <asp:CheckBox ID="chkConsent" runat="server" CssClass="hp-remember"
                                     Text="I agree that HappyPaws may show my first name and story on its website." />
+                               
                                 <asp:CustomValidator ID="cvConsent" runat="server" ClientValidationFunction="validateConsent"
+                                    OnServerValidate="cvConsent_ServerValidate"
                                     ErrorMessage="Please tick the box so we can publish your story." CssClass="hp-error" Display="Dynamic" />
                             </div>
 
@@ -66,7 +68,7 @@
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
                                     ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnSubmit" runat="server" Text="Post My Story" CssClass="btn_one" />
+                                <asp:Button ID="btnSubmit" runat="server" Text="Post My Story" CssClass="btn_one" OnClick="btnSubmit_Click" />
                             </div>
                         </div>
                     </div>
@@ -98,12 +100,12 @@
     <script>
         // 1) Browser-side check for the consent checkbox (used by the CustomValidator cvConsent)
         function validateConsent(sender, args) {
-            args.IsValid = document.getElementById('<%= chkConsent.ClientID %>').checked;
-        }
+    args.IsValid = document.getElementById('<%= chkConsent.ClientID %>').checked;
+}
 
-        // 2) Live character counter under the story box
-        $(function () {
-            var $story = $('#<%= txtStory.ClientID %>');
+// 2) Live character counter under the story box
+$(function () {
+    var $story = $('#<%= txtStory.ClientID %>');
             var $counter = $('#storyCounter');
 
             function updateCounter() {

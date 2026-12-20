@@ -270,48 +270,36 @@
     </section>
 
     <!-- event -->
+        <!-- event -->
     <section class="blog_area section-padding">
         <div class="container">
             <div class="section-title text-center">
                 <h2>Upcoming events</h2>
                 <p>Come and meet our pets, support our work, or learn how to care for your new companion.</p>
             </div>
-            <div class="row">
+            <div class="row">   <%-- the row MUST wrap the Repeater --%>
 
-                <div class="col-lg-4 col-sm-4 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s" data-wow-offset="0">
-                    <div class="single_blog hp-event-card">
-                        <img runat="server" src="~/Assets/public/img/happypaws/event-1.jpg" class="img-fluid" alt="HappyPaws Adoption Day" />
-                        <div class="content_box">
-                            <span><i class="fa-regular fa-calendar"></i>14 Nov 2026 | <a runat="server" href="~/Events.aspx">Adoption Day</a></span>
-                            <h2><a runat="server" href="~/Events.aspx">HappyPaws Adoption Day at Port Louis Waterfront</a></h2>
-                            <a runat="server" class="btn_one" href="~/Events.aspx">View Details <i class="ti-arrow-top-right"></i></a>
+                <%-- The next 3 upcoming events from the database --%>
+                <asp:Repeater ID="rptHomeEvents" runat="server">
+                    <ItemTemplate>
+                        <div class="col-lg-4 col-sm-4 col-xs-12">
+                            <div class="single_blog hp-event-card">
+                                <asp:Image ID="imgHomeEvent" runat="server" CssClass="img-fluid"
+                                    ImageUrl='<%# Eval("PhotoPath", "~/Assets/public/img/happypaws/{0}") %>'
+                                    AlternateText='<%#: Eval("Title") %>' />
+                                <div class="content_box">
+                                    <span><i class="fa-regular fa-calendar"></i><%# Eval("EventDate", "{0:d MMM yyyy}") %> |
+                                        <a runat="server" href="~/Events.aspx"><%# Eval("Category") %></a></span>
+                                    <h2><a runat="server" href="~/Events.aspx"><%#: Eval("Title") %></a></h2>
+                                    <a runat="server" class="btn_one" href="~/Events.aspx">View Details <i class="ti-arrow-top-right"></i></a>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </ItemTemplate>
+                </asp:Repeater>
 
-                <div class="col-lg-4 col-sm-4 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
-                    <div class="single_blog hp-event-card">
-                        <img runat="server" src="~/Assets/public/img/happypaws/event-2.jpg" class="img-fluid" alt="Paws and Pancakes charity breakfast" />
-                        <div class="content_box">
-                            <span><i class="fa-regular fa-calendar"></i>28 Nov 2026 | <a runat="server" href="~/Events.aspx">Fundraiser</a></span>
-                            <h2><a runat="server" href="~/Events.aspx">Paws &amp; Pancakes Charity Breakfast</a></h2>
-                            <a runat="server" class="btn_one" href="~/Events.aspx">View Details <i class="ti-arrow-top-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-sm-4 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.3s" data-wow-offset="0">
-                    <div class="single_blog hp-event-card">
-                        <img runat="server" src="~/Assets/public/img/happypaws/event-3.jpg" class="img-fluid" alt="Free pet care workshop" />
-                        <div class="content_box">
-                            <span><i class="fa-regular fa-calendar"></i>12 Dec 2026 | <a runat="server" href="~/Events.aspx">Free pet care workshop</a></span>
-                            <h2><a runat="server" href="~/Events.aspx">Caring for Your New Pet: Free Owner Workshop</a></h2>
-                            <a runat="server" class="btn_one" href="~/Events.aspx">View Details <i class="ti-arrow-top-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            </div>   <%-- closes the row --%>
+        </div>       <%-- closes the container --%>
     </section>
 
 </asp:Content>

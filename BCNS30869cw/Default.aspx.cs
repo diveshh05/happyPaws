@@ -14,6 +14,7 @@ namespace BCNS30869cw
             if (!Page.IsPostBack)
             {
                 BindPetTypes();
+                BindHomeEvents();
             }
         }
 
@@ -51,6 +52,29 @@ namespace BCNS30869cw
                            + "&size=" + ddlSize.SelectedValue;
                 Response.Redirect(url);
             }
+        }
+
+        private void BindHomeEvents()
+        {
+            SqlConnection con = new SqlConnection(_conString);
+            SqlCommand cmd = new SqlCommand();
+            cmd.Connection = con;
+            cmd.CommandType = CommandType.Text;
+
+            cmd.CommandText = @"SELECT TOP 3 Title, Category, EventDate, PhotoPath
+                FROM Events
+                WHERE EventDate >= CAST(GETDATE() AS DATE)
+                ORDER BY EventDate, StartTime";
+
+
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
+            DataTable dt = new DataTable();
+            using (da)
+            {
+                da.Fill(dt);
+            }
+            rptHomeEvents.DataSource = dt;
+            rptHomeEvents.DataBind();
         }
     }
 }
