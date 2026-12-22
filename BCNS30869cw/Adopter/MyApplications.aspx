@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="My Applications | HappyPaws" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="MyApplications.aspx.cs" Inherits="BCNS30869cw.Adopter.MyApplications" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
@@ -10,7 +11,7 @@
                     <h1>My Applications</h1>
                     <ul>
                         <li><a runat="server" href="~/Default.aspx">Home</a></li>
-                        <li> / My Applications</li>
+                        <li>/ My Applications</li>
                     </ul>
                 </div>
             </div>
@@ -31,7 +32,7 @@
             <asp:Label ID="lblNoApplications" runat="server" Visible="false" CssClass="d-block text-center mb-4"
                 Text="You have not applied for any pets yet. Browse our catalogue to find your new friend!" />
 
-            <div class="hp-card">
+            <div class="hp-card" id="divTable" runat="server">
                 <div class="table-responsive">
                     <table class="table align-middle hp-table mb-0">
                         <thead>
@@ -44,78 +45,45 @@
                             </tr>
                         </thead>
                         <tbody>
-
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <img runat="server" src="~/Assets/public/img/happypaws/pet-1.jpg" class="hp-thumb" alt="Luna" />
-                                        <div>
-                                            <strong>Luna</strong><br />
-                                            <small>Dog · Labrador mix</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>20 Oct 2026</td>
-                                <td><span class="badge rounded-pill text-bg-warning">Pending</span></td>
-                                <td>We have received your application.</td>
-                                <td><a runat="server" href="~/Adopter/PetProfile.aspx">View pet</a></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <img runat="server" src="~/Assets/public/img/happypaws/pet-2.jpg" class="hp-thumb" alt="Milo" />
-                                        <div>
-                                            <strong>Milo</strong><br />
-                                            <small>Cat · Domestic shorthair</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>2 Oct 2026</td>
-                                <td><span class="badge rounded-pill text-bg-success">Approved</span></td>
-                                <td>Home visit booked for 30 Oct 2026 at 10:00.</td>
-                                <td><a runat="server" href="~/Adopter/PetProfile.aspx">View pet</a></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <img runat="server" src="~/Assets/public/img/happypaws/pet-3.jpg" class="hp-thumb" alt="Coco" />
-                                        <div>
-                                            <strong>Coco</strong><br />
-                                            <small>Rabbit · Holland Lop</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>28 Sep 2026</td>
-                                <td><span class="badge rounded-pill text-bg-info">Under review</span></td>
-                                <td>Our team will call you this week.</td>
-                                <td><a runat="server" href="~/Adopter/PetProfile.aspx">View pet</a></td>
-                            </tr>
-
-                            <tr>
-                                <td>
-                                    <div class="d-flex align-items-center">
-                                        <img runat="server" src="~/Assets/public/img/happypaws/pet-4.jpg" class="hp-thumb" alt="Rocky" />
-                                        <div>
-                                            <strong>Rocky</strong><br />
-                                            <small>Dog · German Shepherd mix</small>
-                                        </div>
-                                    </div>
-                                </td>
-                                <td>15 Sep 2026</td>
-                                <td><span class="badge rounded-pill text-bg-danger">Rejected</span></td>
-                                <td>Rocky needs a home with a large garden.</td>
-                                <td><a runat="server" href="~/Adopter/PetProfile.aspx">View pet</a></td>
-                            </tr>
-
+                            <%-- One <tr> is created for each application --%>
+                            <asp:Repeater ID="rptApplications" runat="server">
+                                <ItemTemplate>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <%-- {0} is replaced by the file name from the database --%>
+                                                <asp:Image ID="imgPet" runat="server" CssClass="hp-thumb"
+                                                    ImageUrl='<%# Eval("PhotoURL", "~/Assets/public/img/happypaws/{0}") %>'
+                                                    AlternateText='<%# Eval("PetName") %>' />
+                                                <div>
+                                                    <%-- <%#: shows the value AND HTML-encodes it (stops XSS) --%>
+                                                    <strong><%#: Eval("PetName") %></strong><br />
+                                                    <small><%#: Eval("TypeName") %> · <%#: Eval("Breed") %></small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><%# Eval("DateSubmitted", "{0:dd MMM yyyy}") %></td>
+                                        <td><span class='badge rounded-pill <%# Eval("BadgeClass") %>'><%#: Eval("Status") %></span></td>
+                                        <td>
+                                            <%#: Eval("Note") %>
+                                            <%-- Only visible when a home visit date exists --%>
+                                            <asp:Panel ID="pnlVisit" runat="server" Visible='<%# Eval("HomeVisitDate") != DBNull.Value %>'>
+                                                <small>Home visit: <%# Eval("HomeVisitDate", "{0:dd MMM yyyy}") %></small>
+                                            </asp:Panel>
+                                        </td>
+                                        <td>
+                                            <asp:HyperLink ID="lnkPet" runat="server" Text="View pet"
+                                                NavigateUrl='<%# Eval("PetID", "~/Adopter/PetProfile.aspx?id={0}") %>' />
+                                        </td>
+                                    </tr>
+                                </ItemTemplate>
+                            </asp:Repeater>
                         </tbody>
                     </table>
                 </div>
             </div>
             <div class="hp-legend mt-4">
-                <p class="mb-2"><span class="badge rounded-pill text-bg-warning">Pending</span>Received, waiting to be reviewed.</p>
-                <p class="mb-2"><span class="badge rounded-pill text-bg-info">Under review</span>Our team is checking your application and may contact you.</p>
+                <p class="mb-2"><span class="badge rounded-pill text-bg-warning">In Process</span>Received, our team is reviewing your application.</p>
                 <p class="mb-2"><span class="badge rounded-pill text-bg-success">Approved</span>Congratulations! We will arrange a home visit and handover.</p>
                 <p class="mb-0"><span class="badge rounded-pill text-bg-danger">Rejected</span>This pet is not the right match this time. See the note for details.</p>
             </div>
