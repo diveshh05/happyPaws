@@ -162,13 +162,13 @@ namespace BCNS30869cw.Admin
             TimeSpan time;
             if (!DateTime.TryParse(txtDropOffDate.Text, out date) || !TimeSpan.TryParse(txtDropOffTime.Text, out time))
             {
-                ShowMessage("Please enter a valid date and time.", false);
+                lblDropOffError.Text = "Please enter a valid date and time.";
                 return;
             }
             // date + time = the exact moment; it can't be in the past
             if (date.Date + time <= DateTime.Now)
             {
-                ShowMessage("The drop-off must be in the future.", false);
+                lblDropOffError.Text = "The drop-off must be in the future.";
                 return;
             }
 

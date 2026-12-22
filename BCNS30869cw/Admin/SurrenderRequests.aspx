@@ -153,8 +153,13 @@
                                             ErrorMessage="300 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
                                     </div>
                                     <div class="col-12">
+
+                                        <asp:Label ID="lblDropOffError" runat="server" CssClass="d-block mb-2 text-danger small" EnableViewState="false" />
+
                                         <asp:Button ID="btnAccept" runat="server" Text="Accept &amp; email owner" CssClass="btn btn-success"
                                             ValidationGroup="Accept" OnClick="btnAccept_Click" />
+
+
                                     </div>
                                 </div>
                             </div>
