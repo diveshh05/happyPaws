@@ -69,6 +69,30 @@
                                     ErrorMessage="Please choose own or rent." CssClass="hp-error" Display="Dynamic" />
                             </div>
 
+                            <!-- Safe home (HasSafeHome) -->
+                            <div class="form-group col-md-6">
+                                <asp:Label runat="server" AssociatedControlID="rblSafeHome" Text="Is your home safe for a pet (fenced, no dangers)?" />
+                                <asp:RadioButtonList ID="rblSafeHome" runat="server" CssClass="hp-choice d-block"
+                                    RepeatDirection="Horizontal" RepeatLayout="Flow">
+                                    <asp:ListItem Value="1" Text="Yes" />
+                                    <asp:ListItem Value="0" Text="No" />
+                                </asp:RadioButtonList>
+                                <asp:RequiredFieldValidator ID="rfvSafeHome" runat="server" ControlToValidate="rblSafeHome"
+                                    ErrorMessage="Please say whether your home is safe for a pet." CssClass="hp-error" Display="Dynamic" />
+                            </div>
+
+                            <!-- Enough space (HasSufficientSpace) -->
+                            <div class="form-group col-md-6">
+                                <asp:Label runat="server" AssociatedControlID="rblSpace" Text="Do you have enough space for this pet?" />
+                                <asp:RadioButtonList ID="rblSpace" runat="server" CssClass="hp-choice d-block"
+                                    RepeatDirection="Horizontal" RepeatLayout="Flow">
+                                    <asp:ListItem Value="1" Text="Yes" />
+                                    <asp:ListItem Value="0" Text="No" />
+                                </asp:RadioButtonList>
+                                <asp:RequiredFieldValidator ID="rfvSpace" runat="server" ControlToValidate="rblSpace"
+                                    ErrorMessage="Please say whether you have enough space." CssClass="hp-error" Display="Dynamic" />
+                            </div>
+
                             <!-- Hours alone -->
                             <div class="form-group col-md-6">
                                 <asp:Label runat="server" AssociatedControlID="txtHoursAlone" Text="Hours the pet would be alone per day" />
@@ -161,6 +185,7 @@
                                 <asp:CheckBox ID="chkAgree" runat="server" CssClass="hp-remember"
                                     Text="I confirm the information above is true and I agree to a home visit by HappyPaws." />
                                 <asp:CustomValidator ID="cvAgree" runat="server" ClientValidationFunction="validateAgree"
+                                    OnServerValidate="cvAgree_ServerValidate"
                                     ErrorMessage="Please tick the box to confirm." CssClass="hp-error" Display="Dynamic" />
                             </div>
 
@@ -170,8 +195,9 @@
                                     HeaderText="Please correct the following errors:" DisplayMode="BulletList"
                                     ShowSummary="true" ShowMessageBox="true" ForeColor="Red" />
 
-                                <asp:Button ID="btnSubmit" runat="server" Text="Submit Application" CssClass="btn_one" />
+                                <asp:Button ID="btnSubmit" runat="server" Text="Submit Application" CssClass="btn_one" OnClick="btnSubmit_Click" />
                             </div>
+                            <a href="../Site.Master">../Site.Master</a>
                         </div>
                     </div>
                 </div>
@@ -183,7 +209,8 @@
                         <img id="imgPet" runat="server" src="~/Assets/public/img/happypaws/pet-1.jpg" class="hp-side-img" alt="Luna, a rescued dog" />
                         <h4>
                             <asp:Literal ID="litPetName" runat="server" Text="Luna" /></h4>
-                        <p class="mb-4">Dog · Labrador mix · 2 years</p>
+                        <p class="mb-4">
+                            <asp:Literal ID="litPetDetails" runat="server" Mode="Encode" /></p>
 
                         <h5 class="mb-3">What happens next?</h5>
                         <ul class="list-unstyled hp-steps">
@@ -203,8 +230,8 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="scripts" runat="server">
     <script>
 
-        function validateAgree(sender, args) {
-            args.IsValid = document.getElementById('<%= chkAgree.ClientID %>').checked;
-        }
+function validateAgree(sender, args) {
+    args.IsValid = document.getElementById('<%= chkAgree.ClientID %>').checked;
+}
     </script>
 </asp:Content>

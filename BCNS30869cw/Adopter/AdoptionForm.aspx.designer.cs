@@ -69,6 +69,42 @@ namespace BCNS30869cw.Adopter
         protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvOwnership;
 
         /// <summary>
+        /// rblSafeHome control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButtonList rblSafeHome;
+
+        /// <summary>
+        /// rfvSafeHome control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSafeHome;
+
+        /// <summary>
+        /// rblSpace control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RadioButtonList rblSpace;
+
+        /// <summary>
+        /// rfvSpace control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.RequiredFieldValidator rfvSpace;
+
+        /// <summary>
         /// txtHoursAlone control.
         /// </summary>
         /// <remarks>
@@ -292,5 +328,14 @@ namespace BCNS30869cw.Adopter
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Literal litPetName;
+
+        /// <summary>
+        /// litPetDetails control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPetDetails;
     }
 }
