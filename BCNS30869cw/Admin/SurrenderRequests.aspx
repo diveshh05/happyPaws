@@ -9,7 +9,7 @@
         <p class="mb-0 text-secondary">Review requests from pet owners, accept or reject them, and arrange drop-off.</p>
     </div>
 
-    <!-- Message after an action (e.g. "Request #5 accepted. Email sent to the owner.") -->
+    <!-- Message after an action -->
     <asp:Label ID="lblMessage" runat="server" CssClass="d-block mb-4 fw-semibold text-success" EnableViewState="false" />
 
     <!-- ===== LIST OF REQUESTS ===== -->
@@ -20,214 +20,162 @@
             <div class="row g-3 align-items-end">
                 <div class="col-md-4">
                     <asp:Label runat="server" AssociatedControlID="ddlStatusFilter" Text="Status" CssClass="form-label" />
+                    <%-- The values are the same words as the CHECK rule in the database --%>
                     <asp:DropDownList ID="ddlStatusFilter" runat="server" CssClass="form-select">
                         <asp:ListItem Value="" Text="All statuses" />
                         <asp:ListItem Value="Pending" Text="Pending" />
-                        <asp:ListItem Value="UnderReview" Text="Under review" />
-                        <asp:ListItem Value="Accepted" Text="Accepted" />
+                        <asp:ListItem Value="Approved" Text="Approved" />
                         <asp:ListItem Value="Rejected" Text="Rejected" />
-                        <asp:ListItem Value="DroppedOff" Text="Dropped off" />
                         <asp:ListItem Value="Cancelled" Text="Cancelled" />
                     </asp:DropDownList>
                 </div>
                 <div class="col-md-5">
                     <asp:Label runat="server" AssociatedControlID="txtSearch" Text="Search pet or owner" CssClass="form-label" />
-                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" MaxLength="50" placeholder="e.g. Tiger or Kevin" />
+                    <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" MaxLength="50" placeholder="e.g. Tiger or Priya" />
                     <asp:RegularExpressionValidator ID="revSearch" runat="server" ControlToValidate="txtSearch" ValidationGroup="Filter"
                         ValidationExpression="^[A-Za-z\s\-']{0,50}$"
                         ErrorMessage="Letters, spaces, hyphens and apostrophes only." CssClass="text-danger small" Display="Dynamic" />
                 </div>
                 <div class="col-md-3">
-                    <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-primary w-100" ValidationGroup="Filter" />
+                    <asp:Button ID="btnFilter" runat="server" Text="Filter" CssClass="btn btn-primary w-100" ValidationGroup="Filter" OnClick="btnFilter_Click" />
                 </div>
             </div>
         </div>
 
-        <!-- Table -->
+        <!-- Table: one row per request -->
         <div class="table-responsive">
-            <table class="table text-nowrap mb-0 table-centered table-hover">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Pet</th>
-                        <th>Owner</th>
-                        <th>Submitted</th>
-                        <th>Documents</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    <!-- Pending -->
-                    <tr>
-                        <td>5</td>
-                        <td>
+            <asp:GridView ID="gvs" runat="server" DataKeyNames="RequestID" AutoGenerateColumns="false"
+                AllowPaging="true" PageSize="8" GridLines="None"
+                CssClass="table text-nowrap mb-0 table-centered table-hover"
+                EmptyDataText="No requests found."
+                OnPageIndexChanging="gvs_PageIndexChanging"
+                OnSelectedIndexChanged="gvs_SelectedIndexChanged">
+                <SelectedRowStyle CssClass="table-active" />
+                <Columns>
+                    <asp:BoundField DataField="RequestID" HeaderText="#" />
+                    <asp:TemplateField HeaderText="Pet">
+                        <ItemTemplate>
                             <div class="d-flex align-items-center gap-2">
-                                <img runat="server" src="~/Assets/public/img/happypaws/request-2.jpg" class="hp-admin-thumb" alt="Tiger" />
-                                <span>Tiger <small class="text-secondary">(Cat)</small></span>
+                                <asp:Image ID="imgThumb" runat="server" CssClass="hp-admin-thumb"
+                                    ImageUrl='<%# Eval("PhotoPath", "~/Assets/public/img/happypaws/{0}") %>'
+                                    AlternateText='<%# Eval("PetName") %>' />
+                                <span><%#: Eval("PetName") %> <small class="text-secondary">(<%#: Eval("TypeName") %>)</small></span>
                             </div>
-                        </td>
-                        <td>Anjali P.</td>
-                        <td>10 Oct 2026</td>
-                        <td>2 / 4</td>
-                        <td><span class="badge text-warning-emphasis bg-warning-subtle">Pending</span></td>
-                        <td>
-                            <asp:LinkButton ID="btnReview5" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">Review</asp:LinkButton>
-                        </td>
-                    </tr>
-
-                    <!-- Under review -->
-                    <tr>
-                        <td>8</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <img runat="server" src="~/Assets/public/img/happypaws/pet-4.jpg" class="hp-admin-thumb" alt="Rex" />
-                                <span>Rex <small class="text-secondary">(Dog)</small></span>
-                            </div>
-                        </td>
-                        <td>Sanjay B.</td>
-                        <td>21 Oct 2026</td>
-                        <td>4 / 4</td>
-                        <td><span class="badge text-info-emphasis bg-info-subtle">Under review</span></td>
-                        <td>
-                            <asp:LinkButton ID="btnReview8" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">Review</asp:LinkButton>
-                        </td>
-                    </tr>
-
-                    <!-- Accepted: waiting for drop-off -->
-                    <tr>
-                        <td>7</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <img runat="server" src="~/Assets/public/img/happypaws/request-1.jpg" class="hp-admin-thumb" alt="Max" />
-                                <span>Max <small class="text-secondary">(Dog)</small></span>
-                            </div>
-                        </td>
-                        <td>Kevin L.</td>
-                        <td>16 Oct 2026</td>
-                        <td>4 / 4</td>
-                        <td><span class="badge text-success-emphasis bg-success-subtle">Accepted</span></td>
-                        <td>
-                            <asp:LinkButton ID="btnReview7" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">Review</asp:LinkButton>
-                            <asp:LinkButton ID="btnDroppedOff7" runat="server" CssClass="btn btn-primary btn-sm" CausesValidation="false"
-                                OnClientClick="return confirm('Confirm that Max has arrived at the shelter? Max will be added to the pet catalogue.');">
-                                Mark dropped off</asp:LinkButton>
-                        </td>
-                    </tr>
-
-                    <!-- Rejected -->
-                    <tr>
-                        <td>3</td>
-                        <td>
-                            <div class="d-flex align-items-center gap-2">
-                                <img runat="server" src="~/Assets/public/img/happypaws/request-3.jpg" class="hp-admin-thumb" alt="Snowy" />
-                                <span>Snowy <small class="text-secondary">(Rabbit)</small></span>
-                            </div>
-                        </td>
-                        <td>Marc T.</td>
-                        <td>2 Sep 2026</td>
-                        <td>1 / 4</td>
-                        <td><span class="badge text-danger-emphasis bg-danger-subtle">Rejected</span></td>
-                        <td>
-                            <asp:LinkButton ID="btnReview3" runat="server" CssClass="btn btn-white btn-sm" CausesValidation="false">View</asp:LinkButton>
-                        </td>
-                    </tr>
-
-                </tbody>
-            </table>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:BoundField DataField="OwnerName" HeaderText="Owner" />
+                    <asp:BoundField DataField="DateSubmitted" HeaderText="Submitted" DataFormatString="{0:dd MMM yyyy}" />
+                    <asp:TemplateField HeaderText="Status">
+                        <ItemTemplate>
+                            <span class='badge <%# Eval("BadgeClass") %>'><%#: Eval("Status") %></span>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:BoundField DataField="DropOffStatus" HeaderText="Drop-off" />
+                    <asp:TemplateField HeaderText="Actions">
+                        <ItemTemplate>
+                            <%-- CommandName="Select" fires gvs_SelectedIndexChanged --%>
+                            <asp:LinkButton ID="lbtnReview" runat="server" CommandName="Select" Text="Review"
+                                CausesValidation="false" CssClass="btn btn-white btn-sm" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+            </asp:GridView>
         </div>
     </div>
 
-    <!-- ===== REVIEW PANEL (shown by the backend when "Review" is clicked; visible now for the design) ===== -->
-    <asp:Panel ID="pnlReview" runat="server" Visible="true">
-        <asp:HiddenField ID="hfRequestId" runat="server" Value="5" />
+    <!-- ===== REVIEW PANEL: hidden until "Review" is clicked ===== -->
+    <asp:Panel ID="pnlReview" runat="server" Visible="false">
+        <%-- Remembers which request is open --%>
+        <asp:HiddenField ID="hfRequestId" runat="server" />
 
         <div class="card card-lg">
             <div class="card-header border-bottom-0">
-                <h5 class="mb-0">Review request #5: Tiger</h5>
+                <h5 class="mb-0"><asp:Literal ID="litTitle" runat="server" Mode="Encode" /></h5>
             </div>
             <div class="card-body">
                 <div class="row g-6">
 
-                    <!-- LEFT: request details -->
+                    <!-- LEFT: request details. Mode="Encode" makes the owner's text safe to show -->
                     <div class="col-lg-6">
-                        <img runat="server" src="~/Assets/public/img/happypaws/request-2.jpg" class="hp-admin-photo mb-4" alt="Tiger" />
+                        <asp:Image ID="imgReview" runat="server" CssClass="hp-admin-photo mb-4" />
 
                         <h6 class="mb-2">Pet</h6>
-                        <p class="mb-4">Tiger · Cat · Domestic shorthair · 4 years · Male · Medium · Vaccinated: Yes<br />
-                            <span class="text-secondary">Temperament: calm, likes to sleep in the sun.</span></p>
+                        <p class="mb-4"><asp:Literal ID="litPet" runat="server" Mode="Encode" /><br />
+                            <span class="text-secondary"><asp:Literal ID="litOther" runat="server" Mode="Encode" /></span></p>
 
                         <h6 class="mb-2">Reason for surrender</h6>
-                        <p class="mb-4"><b>Moving house or abroad.</b> I am moving to France for work in December and cannot take Tiger with me.</p>
+                        <p class="mb-4"><b><asp:Literal ID="litReason" runat="server" Mode="Encode" /></b>
+                            <asp:Literal ID="litReasonDetails" runat="server" Mode="Encode" /></p>
 
                         <h6 class="mb-2">Owner</h6>
-                        <p class="mb-4">Anjali P. · anjali.p@example.com · 5823 4567</p>
-
-                        <h6 class="mb-2">Documents (2 of 4)</h6>
-                        <ul class="list-unstyled mb-0">
-                            <li><i class="ti ti-circle-check text-success"></i> Vaccination record · <a href="#" target="_blank" rel="noopener">View</a></li>
-                            <li><i class="ti ti-circle-check text-success"></i> Medical record · <a href="#" target="_blank" rel="noopener">View</a></li>
-                            <li><i class="ti ti-circle text-secondary"></i> Owner's ID: not uploaded</li>
-                            <li><i class="ti ti-circle text-secondary"></i> Signed agreement form: not uploaded</li>
-                        </ul>
+                        <p class="mb-4"><asp:Literal ID="litOwner" runat="server" Mode="Encode" /></p>
                     </div>
 
                     <!-- RIGHT: decision -->
                     <div class="col-lg-6">
 
-                        <!-- Option 1: ACCEPT (ValidationGroup "Accept") -->
-                        <div class="border rounded-3 p-4 mb-4">
-                            <h6 class="mb-3 text-success"><i class="ti ti-check"></i> Accept and arrange drop-off</h6>
+                        <%-- Shown when the request was already decided --%>
+                        <asp:Panel ID="pnlDecided" runat="server" CssClass="border rounded-3 p-4">
+                            <asp:Literal ID="litDecision" runat="server" Mode="Encode" />
+                        </asp:Panel>
 
-                            <div class="row g-3">
-                                <div class="col-sm-6">
-                                    <asp:Label runat="server" AssociatedControlID="txtDropOffDate" Text="Drop-off date" CssClass="form-label" />
-                                    <asp:TextBox ID="txtDropOffDate" runat="server" TextMode="Date" CssClass="form-control" />
-                                    <asp:RequiredFieldValidator ID="rfvDropOffDate" runat="server" ControlToValidate="txtDropOffDate" ValidationGroup="Accept"
-                                        ErrorMessage="Please choose a date." CssClass="text-danger small" Display="Dynamic" />
-                                </div>
-                                <div class="col-sm-6">
-                                    <asp:Label runat="server" AssociatedControlID="txtDropOffTime" Text="Time" CssClass="form-label" />
-                                    <asp:TextBox ID="txtDropOffTime" runat="server" TextMode="Time" CssClass="form-control" />
-                                    <asp:RequiredFieldValidator ID="rfvDropOffTime" runat="server" ControlToValidate="txtDropOffTime" ValidationGroup="Accept"
-                                        ErrorMessage="Please choose a time." CssClass="text-danger small" Display="Dynamic" />
-                                </div>
-                                <div class="col-12">
-                                    <asp:Label runat="server" AssociatedControlID="txtDropOffPlace" Text="Place" CssClass="form-label" />
-                                    <asp:TextBox ID="txtDropOffPlace" runat="server" CssClass="form-control" MaxLength="100" Text="HappyPaws Shelter, Port Louis" />
-                                    <asp:RequiredFieldValidator ID="rfvDropOffPlace" runat="server" ControlToValidate="txtDropOffPlace" ValidationGroup="Accept"
-                                        ErrorMessage="Please enter the place." CssClass="text-danger small" Display="Dynamic" />
-                                </div>
-                                <div class="col-12">
-                                    <asp:Label runat="server" AssociatedControlID="txtInstructions" Text="Instructions for the owner (optional)" CssClass="form-label" />
-                                    <asp:TextBox ID="txtInstructions" runat="server" TextMode="MultiLine" Rows="2" CssClass="form-control"
-                                        placeholder="e.g. Please bring the vaccination card and a favourite toy." />
-                                    <asp:RegularExpressionValidator ID="revInstructions" runat="server" ControlToValidate="txtInstructions" ValidationGroup="Accept"
-                                        ValidationExpression="^[\s\S]{0,300}$"
-                                        ErrorMessage="300 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
-                                </div>
-                                <div class="col-12">
-                                    <asp:Button ID="btnAccept" runat="server" Text="Accept &amp; email owner" CssClass="btn btn-success" ValidationGroup="Accept" />
+                        <%-- Shown only while the request is Pending --%>
+                        <asp:Panel ID="pnlDecision" runat="server">
+
+                            <!-- Option 1: ACCEPT -->
+                            <div class="border rounded-3 p-4 mb-4">
+                                <h6 class="mb-3 text-success"><i class="ti ti-check"></i> Accept and arrange drop-off</h6>
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <asp:Label runat="server" AssociatedControlID="txtDropOffDate" Text="Drop-off date" CssClass="form-label" />
+                                        <asp:TextBox ID="txtDropOffDate" runat="server" TextMode="Date" CssClass="form-control" />
+                                        <asp:RequiredFieldValidator ID="rfvDropOffDate" runat="server" ControlToValidate="txtDropOffDate" ValidationGroup="Accept"
+                                            ErrorMessage="Please choose a date." CssClass="text-danger small" Display="Dynamic" />
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <asp:Label runat="server" AssociatedControlID="txtDropOffTime" Text="Time" CssClass="form-label" />
+                                        <asp:TextBox ID="txtDropOffTime" runat="server" TextMode="Time" CssClass="form-control" />
+                                        <asp:RequiredFieldValidator ID="rfvDropOffTime" runat="server" ControlToValidate="txtDropOffTime" ValidationGroup="Accept"
+                                            ErrorMessage="Please choose a time." CssClass="text-danger small" Display="Dynamic" />
+                                    </div>
+                                    <div class="col-12">
+                                        <asp:Label runat="server" AssociatedControlID="txtDropOffPlace" Text="Place" CssClass="form-label" />
+                                        <asp:TextBox ID="txtDropOffPlace" runat="server" CssClass="form-control" MaxLength="100" Text="HappyPaws Shelter, Port Louis" />
+                                        <asp:RequiredFieldValidator ID="rfvDropOffPlace" runat="server" ControlToValidate="txtDropOffPlace" ValidationGroup="Accept"
+                                            ErrorMessage="Please enter the place." CssClass="text-danger small" Display="Dynamic" />
+                                    </div>
+                                    <div class="col-12">
+                                        <asp:Label runat="server" AssociatedControlID="txtInstructions" Text="Instructions for the owner (optional)" CssClass="form-label" />
+                                        <asp:TextBox ID="txtInstructions" runat="server" TextMode="MultiLine" Rows="2" CssClass="form-control"
+                                            placeholder="e.g. Please bring the vaccination card and a favourite toy." />
+                                        <asp:RegularExpressionValidator ID="revInstructions" runat="server" ControlToValidate="txtInstructions" ValidationGroup="Accept"
+                                            ValidationExpression="^[\s\S]{0,300}$"
+                                            ErrorMessage="300 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
+                                    </div>
+                                    <div class="col-12">
+                                        <asp:Button ID="btnAccept" runat="server" Text="Accept &amp; email owner" CssClass="btn btn-success"
+                                            ValidationGroup="Accept" OnClick="btnAccept_Click" />
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Option 2: REJECT (ValidationGroup "Reject") -->
-                        <div class="border rounded-3 p-4">
-                            <h6 class="mb-3 text-danger"><i class="ti ti-x"></i> Reject</h6>
-                            <asp:Label runat="server" AssociatedControlID="txtRejectReason" Text="Reason (sent to the owner)" CssClass="form-label" />
-                            <asp:TextBox ID="txtRejectReason" runat="server" TextMode="MultiLine" Rows="2" CssClass="form-control" />
-                            <asp:RequiredFieldValidator ID="rfvRejectReason" runat="server" ControlToValidate="txtRejectReason" ValidationGroup="Reject"
-                                ErrorMessage="Please give a reason." CssClass="text-danger small" Display="Dynamic" />
-                            <asp:RegularExpressionValidator ID="revRejectReason" runat="server" ControlToValidate="txtRejectReason" ValidationGroup="Reject"
-                                ValidationExpression="^[\s\S]{0,300}$"
-                                ErrorMessage="300 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
-                            <div class="mt-3">
-                                <asp:Button ID="btnReject" runat="server" Text="Reject &amp; email owner" CssClass="btn btn-outline-danger" ValidationGroup="Reject"
-                                    OnClientClick="if (Page_ClientValidate('Reject')) { return confirm('Reject this request and email the owner?'); } return false;" />
+                            <!-- Option 2: REJECT -->
+                            <div class="border rounded-3 p-4">
+                                <h6 class="mb-3 text-danger"><i class="ti ti-x"></i> Reject</h6>
+                                <asp:Label runat="server" AssociatedControlID="txtRejectReason" Text="Reason (sent to the owner)" CssClass="form-label" />
+                                <asp:TextBox ID="txtRejectReason" runat="server" TextMode="MultiLine" Rows="2" CssClass="form-control" />
+                                <asp:RequiredFieldValidator ID="rfvRejectReason" runat="server" ControlToValidate="txtRejectReason" ValidationGroup="Reject"
+                                    ErrorMessage="Please give a reason." CssClass="text-danger small" Display="Dynamic" />
+                                <asp:RegularExpressionValidator ID="revRejectReason" runat="server" ControlToValidate="txtRejectReason" ValidationGroup="Reject"
+                                    ValidationExpression="^[\s\S]{0,300}$"
+                                    ErrorMessage="300 characters or fewer." CssClass="text-danger small" Display="Dynamic" />
+                                <div class="mt-3">
+                                    <asp:Button ID="btnReject" runat="server" Text="Reject &amp; email owner" CssClass="btn btn-outline-danger"
+                                        ValidationGroup="Reject" OnClick="btnReject_Click"
+                                        OnClientClick="if (Page_ClientValidate('Reject')) { return confirm('Reject this request and email the owner?'); } return false;" />
+                                </div>
                             </div>
-                        </div>
+                        </asp:Panel>
 
                     </div>
                 </div>
