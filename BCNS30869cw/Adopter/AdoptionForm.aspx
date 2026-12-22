@@ -197,7 +197,7 @@
 
                                 <asp:Button ID="btnSubmit" runat="server" Text="Submit Application" CssClass="btn_one" OnClick="btnSubmit_Click" />
                             </div>
-                            <a href="../Site.Master">../Site.Master</a>
+                            
                         </div>
                     </div>
                 </div>

@@ -125,7 +125,7 @@ namespace BCNS30869cw.Adopter
             }
 
             Boolean IsAdded = false;
-            SqlConnection con = new SqlConnection();
+            SqlConnection con = new SqlConnection(_conString);
             SqlCommand cmd = new SqlCommand();
             cmd.Connection = con;
             cmd.CommandType = CommandType.Text;
@@ -165,6 +165,12 @@ namespace BCNS30869cw.Adopter
                 IsAdded = false;
 
             }
+
+            finally
+            {
+                con.Close();
+            }
+
             if (IsAdded)
             {
                 Response.Redirect("~/Adopter/MyApplications.aspx");
